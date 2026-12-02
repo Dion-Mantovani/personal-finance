@@ -55,13 +55,14 @@ export async function clearAllData(): Promise<void> {
   if (!db) throw new Error('Database tidak aktif.');
 
   const tx = db.transaction(
-    ['accounts', 'categories', 'transactions'],
+    ['accounts', 'categories', 'transactions', 'budgets'],
     'readwrite'
   );
 
   tx.objectStore('accounts').clear();
   tx.objectStore('categories').clear();
   tx.objectStore('transactions').clear();
+  tx.objectStore('budgets').clear();
 
   await tx.done;
 }

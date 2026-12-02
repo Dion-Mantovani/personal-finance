@@ -27,3 +27,12 @@ export interface Transaction {
   note?: string;
   createdAt: number;     
 }
+
+export interface Budget {
+  id: string;
+  categoryId: string;
+  periodKey: string; // Tanggal mulai periode, format YYYY-MM-DD
+  amount: number;
+  createdAt: number;
+  updatedAt: number;
+}

@@ -1,8 +1,8 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Account, Category, Transaction } from '../../types/finance';
+import type { Account, Budget, Category, Transaction } from '../../types/finance';
 
 const DB_NAME = 'PersonalFinanceDB';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 interface FinanceDBSchema extends DBSchema {
   accounts: {
@@ -22,6 +22,14 @@ interface FinanceDBSchema extends DBSchema {
       'by-account': string;
       'by-category': string;
       'by-type': string;
+    };
+  };
+  budgets: {
+    key: string;
+    value: Budget;
+    indexes: {
+      'by-period': string;
+      'by-category': string;
     };
   };
 }
@@ -51,6 +59,14 @@ export const getDB = () => {
           txStore.createIndex('by-account', 'accountId');
           txStore.createIndex('by-category', 'categoryId');
           txStore.createIndex('by-type', 'type');
+        }
+
+        if (!db.objectStoreNames.contains('budgets')) {
+          const budgetStore = db.createObjectStore('budgets', {
+            keyPath: 'id',
+          });
+          budgetStore.createIndex('by-period', 'periodKey');
+          budgetStore.createIndex('by-category', 'categoryId');
         }
       },
     });

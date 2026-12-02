@@ -268,6 +268,7 @@ export function initSettingsPage(): void {
       await clearAllData();
       localStorage.removeItem('pf:account-order');
       localStorage.removeItem('pf:quick-shortcuts');
+      localStorage.removeItem('pf:budget-cycle');
       toast.success('Semua data berhasil dihapus.');
       closeDialog(clearDialog);
       await refreshCounts();

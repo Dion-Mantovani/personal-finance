@@ -1,5 +1,6 @@
 import { getDB } from './index';
 import { getTransactionsByCategory } from './transactions';
+import { deleteBudgetsByCategory } from './budgets';
 import type { Category } from '../../types/finance';
 
 export async function addCategory(category: Omit<Category, 'id'> & { id?: string }): Promise<string | null> {
@@ -41,6 +42,7 @@ export async function deleteCategory(id: string): Promise<{ success: boolean; me
   }
 
   await db.delete('categories', id);
+  await deleteBudgetsByCategory(id);
   return { success: true, message: 'Kategori berhasil dihapus.' };
 }
 
@@ -61,6 +63,10 @@ export async function updateCategory(
     ...data,
     id
   });
+
+  if (data.type !== 'expense') {
+    await deleteBudgetsByCategory(id);
+  }
 
   return { success: true, message: 'Kategori berhasil diperbarui.' };
 }
